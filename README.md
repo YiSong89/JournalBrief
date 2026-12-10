@@ -44,14 +44,11 @@ extracted it into Downloads.
 
 ```bash
 cd ~/Downloads/JournalBrief
-./setup.sh          # creates .venv, installs deps, creates config.toml + .env
+bash ./setup.sh     # creates .venv, installs deps, creates config.toml + .env
 nano .env           # add your API key
 nano config.toml    # optional: keywords, feeds, schedule
 ./run.sh            # one run
 ```
-
-If Terminal reports **Permission denied** for `setup.sh`, run
-`chmod +x setup.sh && ./setup.sh` from that folder.
 
 ---
 
