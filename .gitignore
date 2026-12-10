@@ -1,0 +1,45 @@
+# Environment variables with secrets
+.env
+.env.*
+.env copy
+!.env.example
+
+# User configuration (personal feeds/keywords/settings)
+config.toml
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Cookie cache
+*.pkl
+
+# Logs
+*.log
+
+# Output files
+output/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store

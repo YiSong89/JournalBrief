@@ -1,0 +1,234 @@
+# ============================================================================
+# JournalBrief configuration
+# ============================================================================
+# This is the ONLY file you need to edit to change what JournalBrief does.
+# The API key lives in .env (created by setup, never commit it).
+#
+# After editing, validate everything with:
+#     run.bat --check        (Windows)
+#     ./run.sh --check       (macOS / Linux)
+#
+# Every option is documented in docs/configuration.md.
+# ============================================================================
+
+
+[general]
+# Time zone used for report timestamps and the daily schedule.
+# Examples: "Asia/Singapore", "Europe/London", "America/New_York", "UTC"
+timezone = "Asia/Singapore"
+
+# Where the HTML reports are written (relative to this folder, or absolute).
+output_dir = "output"
+
+# Database file that remembers which articles were already seen.
+database = "journalbrief.db"
+
+# Log file and verbosity (DEBUG, INFO, WARNING, ERROR)
+log_file = "journalbrief.log"
+log_level = "INFO"
+
+
+# ----------------------------------------------------------------------------
+# Keywords: an article is included if ANY of these appears in its title or
+# summary (case-insensitive). Multi-word phrases are fine.
+# ----------------------------------------------------------------------------
+[keywords]
+terms = [
+    "influenza",
+    "phylogenetics",
+    "virus evolution",
+    "parainfluenza",
+    "respiratory virus",
+    "molecular epidemiology",
+]
+
+
+[network]
+# Seconds to wait for a feed/paper to respond.
+request_timeout = 30
+
+# Pause between feeds, so publishers do not rate-limit you.
+delay_between_feeds = 1.0
+
+# Identifies the tool to publishers.
+user_agent = "JournalBrief/2.0 (scientific RSS reader)"
+
+
+# ----------------------------------------------------------------------------
+# AI summaries. Set enabled = false to only filter articles (no API cost).
+# The API key itself is in .env.
+# ----------------------------------------------------------------------------
+[analysis]
+enabled = true
+
+# Model name passed to the API. It must match a model your provider offers.
+# HKU gateway example: "DeepSeek-V4.1-Flash-1017"
+model = "DeepSeek-V4.1-Flash-1017"
+
+# Maximum number of papers summarized per run (cost control).
+max_per_run = 20
+
+# Pause between AI requests (seconds).
+delay_seconds = 2.0
+
+# How much paper text to send (characters). Larger = better summary, more cost.
+max_content_chars = 30000
+
+# Maximum length of the AI reply (tokens).
+max_tokens = 2000
+
+# Seconds to wait for the AI API to answer.
+timeout = 120
+
+# Include the paper's key figures in the report.
+include_figures = true
+max_figures = 2
+
+
+# ----------------------------------------------------------------------------
+# Full-text access through your institution's proxy.
+# If you have no institutional access, set enabled = false: open-access papers
+# are still summarized (medRxiv, PLOS, PMC, ...).
+# ----------------------------------------------------------------------------
+[proxy]
+enabled = true
+
+# Browser used once per cookie lifetime to log in to the proxy.
+# chrome | edge | firefox   (Edge is preinstalled on most Windows PCs)
+browser = "chrome"
+
+# Your institution's EZproxy domain suffix, e.g. ".eproxy.lib.hku.hk".
+# URL rewriting turns www.nature.com into www-nature-com.<suffix>
+ezproxy_suffix = ".eproxy.lib.hku.hk"
+
+# libkey.io library ID used as a fallback route.
+libkey_library_id = "852"
+
+# A full-text article URL opened during the login flow.
+login_test_url = "https://www.nature.com/articles/s41586-026-10167-6"
+
+# Where the login cookie file is cached.
+cookie_file = ".hku_cookies.pkl"
+
+# How long a cached login stays valid, in hours (previously hard-coded to
+# "same day"). Use 0.5 for a short session, 72 for a long-lived cookie.
+cookie_ttl_hours = 24
+
+# Optional: path to a driver executable if automatic download is blocked.
+driver_path = ""
+
+# Extra domains that need no proxy (open access) or that should be proxied.
+# no_proxy_domains = ["example.org"]
+# publisher_domains = ["myjournal.example.com"]
+
+
+# ----------------------------------------------------------------------------
+# Daily schedule used by:  run.bat --schedule
+# (For unattended runs, also see docs/scheduling.md for Task Scheduler,
+#  launchd and cron recipes.)
+# ----------------------------------------------------------------------------
+[schedule]
+time = "08:00"        # 24-hour local time in [general].timezone
+days = "daily"        # daily | weekdays
+
+
+# ============================================================================
+# FEEDS
+# ============================================================================
+# Add, remove or rename feeds below. Each [[feeds]] block needs a name and a
+# URL. Comment out (add #) any feed you do not want.
+# ============================================================================
+
+# --- Infectious diseases ---------------------------------------------------
+[[feeds]]
+name = "Emerging Infectious Diseases"
+url = "https://wwwnc.cdc.gov/eid/rss/ahead-of-print.xml"
+
+[[feeds]]
+name = "Clinical Infectious Diseases"
+url = "https://academic.oup.com/rss/site_5269/3135.xml"
+
+[[feeds]]
+name = "Journal of Infectious Diseases"
+url = "https://academic.oup.com/rss/site_5309/3175.xml"
+
+[[feeds]]
+name = "Journal of Infection"
+# PubMed RSS includes abstracts when available. The ScienceDirect RSS has citation metadata.
+url = "https://pubmed.ncbi.nlm.nih.gov/rss/search/1jAe3RzQKmf9SPUiR8OfdIYTE1RgsnYBlTW3Jxc5MOe3LpfkSz/?limit=100"
+
+[[feeds]]
+name = "Nature: Infectious Diseases"
+url = "https://www.nature.com/subjects/infectious-diseases.rss"
+
+[[feeds]]
+name = "medRxiv: Infectious Diseases"
+url = "https://connect.medrxiv.org/medrxiv_xml.php?subject=infectious_diseases"
+
+# --- Virology & microbiology ----------------------------------------------
+[[feeds]]
+name = "Virus Evolution"
+url = "https://academic.oup.com/rss/site_5420/3281.xml"
+
+[[feeds]]
+name = "Nature Microbiology"
+url = "https://www.nature.com/nmicrobiol.rss"
+
+[[feeds]]
+name = "Nature Reviews Microbiology"
+url = "https://www.nature.com/nrmicro.rss"
+
+[[feeds]]
+name = "PLOS Pathogens"
+url = "https://journals.plos.org/plospathogens/feed/atom"
+
+# --- Epidemiology & evolution ---------------------------------------------
+[[feeds]]
+name = "Eurosurveillance"
+# PubMed RSS for ISSN 1560-7917, reachable when the journal site blocks feed requests.
+url = "https://pubmed.ncbi.nlm.nih.gov/rss/search/1TWNL8VBB7Do4JJ7HFB4Nn7ZxW-yGtR5czYQ_r5Hf278Pp-EcW/?limit=100"
+
+[[feeds]]
+name = "Molecular Biology and Evolution"
+url = "https://academic.oup.com/rss/site_5325/3191.xml"
+
+[[feeds]]
+name = "Systematic Biology"
+url = "https://academic.oup.com/rss/site_5349/3215.xml"
+
+[[feeds]]
+name = "Nature: Molecular Biology"
+url = "https://www.nature.com/subjects/molecular-biology.rss"
+
+# --- Major journals --------------------------------------------------------
+[[feeds]]
+name = "Nature"
+url = "https://www.nature.com/nature.rss"
+
+[[feeds]]
+name = "Nature Communications"
+url = "https://www.nature.com/ncomms.rss"
+
+[[feeds]]
+name = "Science Magazine"
+url = "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science"
+
+[[feeds]]
+name = "Science Advances"
+url = "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=sciadv"
+
+[[feeds]]
+name = "Science Translational Medicine"
+url = "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=stm"
+
+[[feeds]]
+name = "Cell"
+url = "https://www.cell.com/cell/current.rss"
+
+[[feeds]]
+name = "Cell In Press"
+url = "https://www.cell.com/cell/inpress.rss"
+
+[[feeds]]
+name = "PNAS"
+url = "https://www.pnas.org/action/showFeed?type=etoc&feed=rss&jc=pnas"
